@@ -3,31 +3,32 @@ name_en: Tohru Sugahara
 role: 教授
 status: 在籍
 order: 10
+photo: /uploads/members/図1-1.webp
 note: 工学博士
-researchmap: https://researchmap.jp/tohru_sugahara-0206
 theme: フレキシブル熱電デバイスと塗布型セラミックス薄膜の開発。
+researchmap: https://researchmap.jp/tohru_sugahara-0206
+career:
+  - date: 2003年3月
+    text: 琉球大学 理学部 物質地球科学科 卒業
+  - date: 2005年3月
+    text: 琉球大学大学院 理工学研究科 物質地球科学専攻 修了 修士(理学)
+  - date: 2009年3月
+    text: 九州大学大学院 総合理工学府 修了 博士(工学)
+  - date: 2009年4月
+    text: 九州大学 炭素資源国際教育研究センター 学術研究員
+  - date: 2010年4月
+    text: 大阪大学大学院 工学研究科 特任研究員
+  - date: 2011年12月
+    text: 大阪大学 産業科学研究所 特任助教
+  - date: 2012年4月
+    text: 大阪大学 産業科学研究所 助教
+  - date: 2017年9月
+    text: 新エネルギー・産業技術総合開発機構(NEDO) 主査(兼任、2018年9月まで)
+  - date: 2018年12月
+    text: 大阪大学 産業科学研究所 准教授
+  - date: 2021年9月
+    text: 早稲田大学 ナノ・ライフ創新研究機構 主任研究員(兼任、2022年3月まで)
+  - date: 2022年4月
+    text: 京都工芸繊維大学 材料化学系 教授
 website: https://tohru-sugahara.com/
 societies: 日本セラミックス協会、応用物理学会、日本物理学会、日本熱電学会
-career:
-- date: 2003年3月
-  text: 琉球大学 理学部 物質地球科学科 卒業
-- date: 2005年3月
-  text: 琉球大学大学院 理工学研究科 物質地球科学専攻 修了 修士(理学)
-- date: 2009年3月
-  text: 九州大学大学院 総合理工学府 修了 博士(工学)
-- date: 2009年4月
-  text: 九州大学 炭素資源国際教育研究センター 学術研究員
-- date: 2010年4月
-  text: 大阪大学大学院 工学研究科 特任研究員
-- date: 2011年12月
-  text: 大阪大学 産業科学研究所 特任助教
-- date: 2012年4月
-  text: 大阪大学 産業科学研究所 助教
-- date: 2017年9月
-  text: 新エネルギー・産業技術総合開発機構(NEDO) 主査(兼任、2018年9月まで)
-- date: 2018年12月
-  text: 大阪大学 産業科学研究所 准教授
-- date: 2021年9月
-  text: 早稲田大学 ナノ・ライフ創新研究機構 主任研究員(兼任、2022年3月まで)
-- date: 2022年4月
-  text: 京都工芸繊維大学 材料化学系 教授
