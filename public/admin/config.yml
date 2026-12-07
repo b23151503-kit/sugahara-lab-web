@@ -8,7 +8,6 @@ backend:
     update: "{{collection}}: 「{{slug}}」を更新"
     delete: "{{collection}}: 「{{slug}}」を削除"
 
-locale: ja
 # 空欄の項目はファイルに書かない
 output:
   omit_empty_optional_fields: true
@@ -33,7 +32,10 @@ collections:
     extension: md
     format: frontmatter
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{fields._slug}}"
+    slug:
+      template: "{{year}}-{{month}}-{{day}}"
+      editable: [create]
+      hint: 日付のあとに「-英数字の短い名前」を付けてください(例 2026-12-07-mes2026)。日本語・スペースは使えません。
     sortable_fields: [date, title]
     summary: "{{date | date('YYYY.MM.DD')}} {{title}}"
     fields:
@@ -57,7 +59,10 @@ collections:
     extension: yml
     format: yaml
     create: true
-    slug: "{{fields.year}}-{{fields._slug}}"
+    slug:
+      template: "{{fields.year}}"
+      editable: [create]
+      hint: 年のあとに「-筆頭著者の姓(ローマ字)-連番」を付けてください(例 2026-katsura-1)。
     identifier_field: title
     summary: "[{{type}}] {{year}} {{title}}"
     fields:
@@ -85,7 +90,9 @@ collections:
     extension: yml
     format: yaml
     create: true
-    slug: "{{fields._slug}}"
+    slug:
+      editable: [create]
+      hint: 「姓-名」をローマ字小文字で(例 katsura-akihiro)。
     identifier_field: name
     summary: "{{role}} {{name}}({{status}})"
     fields:
@@ -136,7 +143,10 @@ collections:
     extension: yml
     format: yaml
     create: true
-    slug: "{{fields.order}}-{{fields._slug}}"
+    slug:
+      template: "{{fields.order}}"
+      editable: [create]
+      hint: 番号のあとに「-英数字の短い名前」を付けてください(例 20-spin-coater)。
     sortable_fields: [order, name]
     summary: "{{order}} {{name}}"
     fields:
