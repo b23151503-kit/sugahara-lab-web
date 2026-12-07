@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 確認だけ(true)/ 実行(false)
+        description: 確認だけ(true)/ 実行(false)/ 途中から再開(resume)
         default: 'true'
       htpasswd:
         description: /old/ のパスワード行(ユーザー名:ハッシュ)
@@ -47,7 +47,7 @@ jobs:
           printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '/^[[:space:]]*$/d; s/^[[:space:]]*//; s/[[:space:]]*$//' > ~/.ssh/k && chmod 600 ~/.ssh/k
           SSH="ssh -i $HOME/.ssh/k -p $SSH_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=20"
           for i in 1 2 3; do $SSH "$SSH_USER@$SSH_HOST" true && break; sleep 20; done
-          $SSH "$SSH_USER@$SSH_HOST" "DRY='$DRY' HTP='$HTP' bash -s" < scripts/switch-production.sh 2>&1 | grep -v -e 'post-quantum' -e 'store now, decrypt' -e 'may need to be upgraded' | tee out.txt
+          $SSH "$SSH_USER@$SSH_HOST" "DRY='$DRY' HTP='$HTP' bash -s" < "$( [ "$DRY" = resume ] && echo scripts/switch-resume.sh || echo scripts/switch-production.sh )" 2>&1 | grep -v -e 'post-quantum' -e 'store now, decrypt' -e 'may need to be upgraded' | tee out.txt
           rc=${PIPESTATUS[0]}
           m=$(sed -E -e "s#/home/[^/]+#~#g" -e "s#(-p)[^ ]+#\\1***#g" out.txt | tail -c 7000); m="${m//'%'/'%25'}"; m="${m//$'\n'/'%0A'}"
           echo "::notice title=切り替えの結果::$m"
@@ -55,7 +55,7 @@ jobs:
           grep -q '^RESULT: ' out.txt
 
       - name: Deploy the new site to the top
-        if: inputs.dry_run == 'false'
+        if: inputs.dry_run == 'false' || inputs.dry_run == 'resume'
         run: |
           echo root > deploy-target.txt
           git config user.name "github-actions[bot]"
