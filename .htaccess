@@ -1,0 +1,54 @@
+# 静的サイト用の設定(Apache)
+# 旧 WordPress は /old/ に移動済み(old/.htaccess で別に設定・パスワード付き)。
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 常に https で表示
+RewriteCond %{HTTPS} !on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# テスト公開していた /new/ は本番へ
+RewriteRule ^new/(.*)$ /$1 [R=301,L]
+# 旧サイトの写真などは /old/ へ
+RewriteRule ^wp-content/(.*)$ /old/wp-content/$1 [R=301,L]
+# 旧サイトのお知らせ(/2025/05/30/記事名/)は新サイトの同じ日のお知らせへ
+RewriteRule ^(20[0-9][0-9])/([01][0-9])/([0-3][0-9])/[^/]+/?$ news/$1-$2-$3/ [R=301,L]
+
+# 旧 WordPress の URL から新しいページへ転送(相対パスなのでテスト用ディレクトリでも動きます)
+RewriteRule ^donation-confirmation/?$ about/ [R=301,L]
+RewriteRule ^(technology|category/research|category/technology)/?$ research/ [R=301,L]
+RewriteRule ^(ceramics-coating|semiconductor-packaging|thermoelectrics)/?$ research/$1/ [R=301,L]
+RewriteRule ^events/?$ news/ [R=301,L]
+RewriteRule ^(current|obog|group-photo|category/members)/?$ members/ [R=301,L]
+RewriteRule ^(publications-articles|2026fy)(/.*)?$ publications/ [R=301,L]
+RewriteRule ^contact-us/?$ contact/ [R=301,L]
+RewriteRule ^wp-admin/?.*$ admin/ [R=301,L]
+RewriteRule ^feed/?$ news/ [R=301,L]
+RewriteRule ^(xmlrpc\.php|wp-json(/.*)?|wp-login\.php)$ - [G,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType text/css "access plus 7 days"
+</IfModule>
+
+# 管理画面の設定はいつも最新を読み込む(古い設定が残らないように)
+<IfModule mod_headers.c>
+<FilesMatch "(config\.yml|index\.html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
