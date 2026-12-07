@@ -97,7 +97,8 @@ collections:
         options: [教授, 准教授, 助教, 特任教員, 研究員, 技術補佐員, 事務補佐員, リサーチアシスタント, 博士課程, 修士課程, 学部生, 研究生, 研究室生]
       - { label: 在籍状況, name: status, widget: select, options: [在籍, 卒業・修了], default: 在籍 }
       - { label: 並び順(小さいほど上), name: order, widget: number, value_type: int, default: 100 }
-      - { label: 写真, name: photo, widget: image, required: false }
+      - { label: 顔写真(縦長がおすすめ), name: photo, widget: image, required: false, media_folder: /public/uploads/members, public_folder: /uploads/members }
+      - { label: 研究概要のPDF, name: summary_pdf, widget: file, required: false, media_folder: /public/uploads/summaries, public_folder: /uploads/summaries }
       - { label: 補足(学位、社会人DC など), name: note, widget: string, required: false }
       - { label: 研究テーマ(一文。名前の下に表示), name: theme, widget: string, required: false }
       - { label: researchmap の URL, name: researchmap, widget: string, required: false }

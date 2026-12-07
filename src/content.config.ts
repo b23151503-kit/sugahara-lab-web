@@ -55,7 +55,8 @@ const members = defineCollection({
     role: z.enum(['教授', '准教授', '助教', '特任教員', '研究員', '技術補佐員', '事務補佐員', 'リサーチアシスタント', '博士課程', '修士課程', '学部生', '研究生', '研究室生']),
     status: z.enum(['在籍', '卒業・修了']).default('在籍'),
     order: z.number().default(100),
-    photo: z.string().optional(),
+    photo: z.string().optional(), // 顔写真(/uploads/members/xxx.jpg)
+    summary_pdf: z.string().optional(), // 研究概要のPDF(/uploads/summaries/xxx.pdf)
     note: z.string().optional(),
     theme: z.string().optional(), // 研究テーマ(文章)
     keywords: z.array(z.string()).optional(), // 研究キーワード(名前の下に表示)

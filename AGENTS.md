@@ -90,6 +90,8 @@ career:             # 任意。経歴の年表(メンバーページで「経歴
 website: https://example.com/   # 任意。個人サイト
 societies: 日本セラミックス協会、応用物理学会   # 任意。所属学会
 aliases: [ミクッチ ダニエレ]   # 任意。業績の著者欄の別表記(自動で一致しないときだけ)
+photo: /uploads/members/katsura-akihiro.jpg   # 任意。顔写真(縦長 4:5 で表示。public/uploads/members/ に置く)
+summary_pdf: /uploads/summaries/katsura-akihiro.pdf   # 任意。研究概要のPDF(public/uploads/summaries/ に置く)
 ```
 
 - メンバーの実績(論文・学会発表・受賞)は、業績ファイルの著者名から自動で集計される。
@@ -100,6 +102,7 @@ aliases: [ミクッチ ダニエレ]   # 任意。業績の著者欄の別表記
 
 - 卒業・修了したメンバーはファイルを消さず `status: 卒業・修了` と `graduated: 2026`(卒業・修了・退職した年)にする。メンバーページでは年ごとにまとめて表示される。
 - 進級(学部生→修士課程など)は `role` を書き換える。
+- 顔写真・研究概要PDFのファイル名は `姓-名.jpg` / `姓-名.pdf`(メンバーファイルと同じ名前)にする。
 
 ## 研究設備(facilities)
 

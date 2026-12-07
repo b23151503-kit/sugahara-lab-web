@@ -217,6 +217,21 @@ main { display: block; }
 .member-card.big .member-open { padding: 28px; }
 .member-card.big .n { font-size: 26px; }
 
+/* 顔写真 */
+.member-open .m-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.m-photo { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; margin-bottom: 12px; overflow: hidden; background: #e9e7e0; color: #c6c3b8; }
+.m-photo img { width: 100%; height: 100%; object-fit: cover; }
+.member-group.alumni .m-photo { aspect-ratio: 1 / 1; }
+.member-card.big .member-open { flex-direction: row; gap: 28px; align-items: stretch; }
+.member-card.big .m-photo { flex: none; width: 168px; margin: 0; }
+@media (max-width: 560px) {
+  .member-card.big .member-open { flex-direction: column; gap: 16px; }
+  .member-card.big .m-photo { width: 140px; }
+}
+.card-links { display: flex; flex-wrap: wrap; column-gap: 4px; }
+.md-photo { flex: none; width: 72px; height: 90px; object-fit: cover; border: 1px solid rgba(255,255,255,.2); }
+.md-title { flex: 1; min-width: 0; }
+
 /* member dialog (popup) */
 .member-dialog { width: min(760px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 0; border: 0; background: var(--ground); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 .member-dialog::backdrop { background: rgba(11,13,15,.6); }
