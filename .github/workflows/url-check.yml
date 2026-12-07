@@ -1,0 +1,16 @@
+# 本番サイトの主なアドレスが表示・転送されるか確認する(手動実行・読み取りのみ)
+name: URL check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in / /members/ /news/ /publications/ /facilities/ /admin/ /old/ /new/ /new/members/ /2025/05/30/foo/ /wp-content/uploads/2023/03/Figure_ToC.jpg /contact-us/ /wp-login.php /uploads/summaries/katsura-akihiro.pdf /no-such-page/; do
+            printf '%-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://kit-sugahara-lab.net$u")"
+          done > r.txt
+          printf '%-45s %s\n' "http://" "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://kit-sugahara-lab.net/)" >> r.txt
+          echo "title: $(curl -s https://kit-sugahara-lab.net/ | grep -o '<title>[^<]*</title>')" >> r.txt
+          echo "/new/ を含むリンク: $(curl -s https://kit-sugahara-lab.net/ | grep -o 'href="/new/' | wc -l)" >> r.txt
+          cat r.txt; m=$(cat r.txt); m="${m//'%'/'%25'}"; m="${m//$'\n'/'%0A'}"; echo "::notice title=URL check::$m"
