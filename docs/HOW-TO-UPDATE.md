@@ -35,7 +35,7 @@
 
 ### お知らせを書く
 
-1. `https://kit-sugahara-lab.net/new/admin/` を開く(本公開後は `/admin/`)。
+1. `https://kit-sugahara-lab.net/admin/` を開く。
 2. 左のメニューで **お知らせ** → 右上の **新規作成(New)**。
 3. 項目を埋める:
    | 項目 | 書き方 |

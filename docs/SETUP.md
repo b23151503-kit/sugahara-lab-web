@@ -120,7 +120,7 @@ AI が変更案を作れないときは、ここを確認してください。
 
 ## ステップ 6. 管理画面にログインできるようにする
 
-管理画面 `https://kit-sugahara-lab.net/new/admin/` は、GitHub の「トークン」でログインします。
+管理画面 `https://kit-sugahara-lab.net/admin/` は、GitHub の「トークン」でログインします。
 
 1. GitHub 右上の自分のアイコン → **Settings** → 左メニュー一番下の **Developer settings**。
 2. **Personal access tokens → Fine-grained tokens → Generate new token**。
@@ -143,3 +143,11 @@ AI が変更案を作れないときは、ここを確認してください。
 2. 旧お知らせ記事の本文と画像を新サイトに移す。
 3. `public_html` の WordPress のファイルを別フォルダに退避する。
 4. Secrets の `DEPLOY_PATH` から末尾の `/new` を消し、Variables の `SITE_BASE` を削除して、Build & Deploy を実行する。
+
+## 本番切り替え(2026年12月7日に実施済み)
+
+- 新サイトは `https://kit-sugahara-lab.net/` に配信しています(`deploy-target.txt` が `root` のとき)。
+  Secrets の `DEPLOY_PATH`(末尾 `/new`)と Variables の `SITE_BASE` は残っていても無視されます。
+- 旧 WordPress は `https://kit-sugahara-lab.net/old/` にパスワード付きで残しています。
+  パスワードはエックスサーバーのサーバーパネル「アクセス制限」(kit-sugahara-lab.net → old)で変更できます。
+- 切り替え前のデータベースと設定は、サーバーの `~/kit-sugahara-lab.net/backup-20261207-1511/` にあります(公開されない場所)。
