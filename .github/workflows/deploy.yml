@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Tokyo
-      SITE_BASE: ${{ vars.SITE_BASE || '/' }}
+      VAR_SITE_BASE: ${{ vars.SITE_BASE || '/' }}
       SITE_URL: ${{ vars.SITE_URL || 'https://kit-sugahara-lab.net' }}
       # SSH(rsync) で送る場合
       SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -31,6 +31,15 @@ jobs:
       DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
     steps:
       - uses: actions/checkout@v4
+
+      # 配信先: deploy-target.txt が root なら本番(ドメイン直下)、new ならテスト用の /new/
+      - name: Decide target
+        run: |
+          t=$(tr -d '[:space:]' < deploy-target.txt 2>/dev/null || echo new)
+          if [ "$t" = root ]; then base=/; else base="$VAR_SITE_BASE"; fi
+          echo "DEPLOY_TARGET=$t" >> "$GITHUB_ENV"
+          echo "SITE_BASE=$base" >> "$GITHUB_ENV"
+          echo "配信先: $t (SITE_BASE=$base)"
 
       - uses: actions/setup-node@v4
         with:
@@ -108,6 +117,8 @@ jobs:
           SSH_PORT=$(printf '%s' "$SSH_PORT" | tr -d '[:space:]')
           SSH_USER=$(printf '%s' "$SSH_USER" | tr -d '[:space:]')
           DEPLOY_PATH=$(printf '%s' "$DEPLOY_PATH" | tr -d '\r\n' | sed 's/[[:space:]]*$//; s:/*$::')
+          # 本番切り替え後は public_html 直下へ(DEPLOY_PATH の末尾の /new を外す)
+          if [ "$DEPLOY_TARGET" = root ]; then DEPLOY_PATH="${DEPLOY_PATH%/new}"; fi
           echo "接続先: $SSH_USER@$SSH_HOST (ポート $SSH_PORT)  送り先: $DEPLOY_PATH"
 
           mkdir -p ~/.ssh

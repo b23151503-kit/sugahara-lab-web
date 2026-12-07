@@ -1,6 +1,5 @@
 # 静的サイト用の設定(Apache)
-# 注意: WordPress が動いているディレクトリにこのファイルを上書きすると WordPress が動かなくなります。
-#       本番切り替えまではテスト用ディレクトリ(例: /new/)に配信してください。
+# 旧 WordPress は /old/ に移動済み(old/.htaccess で別に設定・パスワード付き)。
 
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
@@ -8,6 +7,19 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteBase /
+
+# 常に https で表示
+RewriteCond %{HTTPS} !on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# テスト公開していた /new/ は本番へ
+RewriteRule ^new/(.*)$ /$1 [R=301,L]
+# 旧サイトの写真などは /old/ へ
+RewriteRule ^wp-content/(.*)$ /old/wp-content/$1 [R=301,L]
+# 旧サイトのお知らせ(/2025/05/30/記事名/)は新サイトの同じ日のお知らせへ
+RewriteRule ^(20[0-9][0-9])/([01][0-9])/([0-3][0-9])/[^/]+/?$ news/$1-$2-$3/ [R=301,L]
 
 # 旧 WordPress の URL から新しいページへ転送(相対パスなのでテスト用ディレクトリでも動きます)
 RewriteRule ^donation-confirmation/?$ about/ [R=301,L]

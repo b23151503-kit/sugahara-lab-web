@@ -1,0 +1,61 @@
+# 本番切り替え(1回だけ・手動実行)
+#  1. 旧 WordPress のデータベースと設定をバックアップ(~/kit-sugahara-lab.net/backup-日時/ 。公開されない場所)
+#  2. 旧 WordPress を public_html/old/ に移動し、/old/ にパスワードを付ける
+#  3. WordPress のアドレスを https://kit-sugahara-lab.net/old に書き換え
+#  4. テスト公開の /new/ を片付け、新サイトをドメイン直下に配信(Build & Deploy を起動)
+# dry_run を true にすると、何も変えずに確認だけする。
+name: Switch to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 確認だけ(true)/ 実行(false)
+        default: 'true'
+      htpasswd:
+        description: /old/ のパスワード行(ユーザー名:ハッシュ)
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_KEY: ${{ secrets.SSH_KEY }}
+      DRY: ${{ inputs.dry_run }}
+      HTP: ${{ inputs.htpasswd }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Switch on the server
+        run: |
+          SSH_HOST=$(printf '%s' "$SSH_HOST" | tr -d '[:space:]')
+          SSH_PORT=$(printf '%s' "$SSH_PORT" | tr -d '[:space:]')
+          SSH_USER=$(printf '%s' "$SSH_USER" | tr -d '[:space:]')
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '/^[[:space:]]*$/d; s/^[[:space:]]*//; s/[[:space:]]*$//' > ~/.ssh/k && chmod 600 ~/.ssh/k
+          SSH="ssh -i $HOME/.ssh/k -p $SSH_PORT -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=20"
+          for i in 1 2 3; do $SSH "$SSH_USER@$SSH_HOST" true && break; sleep 20; done
+          $SSH "$SSH_USER@$SSH_HOST" "DRY='$DRY' HTP='$HTP' bash -s" < scripts/switch-production.sh 2>&1 | grep -v -e 'post-quantum' -e 'store now, decrypt' -e 'may need to be upgraded' | tee out.txt
+          test "${PIPESTATUS[0]}" = 0
+          grep -q '^RESULT: ' out.txt
+
+      - name: Deploy the new site to the top
+        if: inputs.dry_run == 'false'
+        run: |
+          echo root > deploy-target.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "本番切り替え: 新サイトをドメイン直下に配信" && git push -q
+          gh workflow run deploy.yml --ref main
