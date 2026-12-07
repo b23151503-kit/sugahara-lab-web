@@ -13,7 +13,9 @@ const isAlumni = d.status === '卒業・修了';
 const roleText = isAlumni ? alumniLabel(d.role) : d.role;
 const hasDetail = pubs.length > 0 || !!d.theme || !!d.researchmap || !!d.website || !!d.societies || !!d.summary_pdf;
 // 顔写真: あれば表示。在籍メンバーで未登録なら空の枠(写真準備中)を出す
-const showPhoto = !!d.photo || !isAlumni;
+// スタッフ(研究員・技術補佐員・事務補佐員)は写真を出さない
+const noPhotoRoles = ['研究員', '技術補佐員', '事務補佐員'];
+const showPhoto = !noPhotoRoles.includes(d.role) && (!!d.photo || !isAlumni);
 const pdf = d.summary_pdf ? url(d.summary_pdf) : '';
 // 経歴(年表)。文字列で書かれていたら1行ずつ「年月 内容」に分ける
 const career: { date: string; text: string }[] = Array.isArray(d.career)

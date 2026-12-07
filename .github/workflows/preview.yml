@@ -40,7 +40,7 @@ jobs:
         run: |
           sudo apt-get -qq update && apt-get download fonts-monapo
           dpkg-deb -x fonts-monapo_*.deb /tmp/monapo && rm fonts-monapo_*.deb
-          pip install --quiet fonttools brotli
+          pip install --quiet fonttools brotli skia-pathops
           find /tmp/monapo -name "*.ttf" | head -1 > /tmp/monapo-path
           cat /tmp/monapo-path
       - run: npm install --no-audit --no-fund

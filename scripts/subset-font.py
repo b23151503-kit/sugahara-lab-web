@@ -23,6 +23,18 @@ open(text_file, 'w', encoding='utf-8').write(''.join(sorted(c for c in chars if 
 os.makedirs(os.path.join(dist, 'fonts'), exist_ok=True)
 out = os.path.join(dist, 'fonts', 'monapo.woff2')
 subprocess.run(['pyftsubset', ttf, f'--text-file={text_file}', '--flavor=woff2', f'--output-file={out}', '--layout-features=*'], check=True)
+# 重なった輪郭を1つにまとめる。Windows などで太字(疑似ボールド)にしたとき、
+# 重なり部分が白抜けして「容」などが中抜きに見えるのを防ぐ(skia-pathops があるときだけ)
+try:
+    from fontTools.ttLib import TTFont
+    from fontTools.ttLib.removeOverlaps import removeOverlaps
+    font = TTFont(out)
+    removeOverlaps(font, ignoreErrors=True)
+    font.flavor = 'woff2'
+    font.save(out)
+    print('::notice title=font::removed overlaps')
+except Exception as e:
+    print(f'::warning title=font::overlap removal skipped: {e}')
 os.remove(text_file)
 lic = os.environ.get('MONAPO_LICENSE')
 if lic and os.path.exists(lic):
